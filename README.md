@@ -1,63 +1,77 @@
-# Projet carburant : kit de travail en modules
+# Info Carburant
 
-Kit préparé le 7 octobre 2026. Chacun code son module de son côté, puis on assemble tout sur le poste de Quentin.
+Application web qui montre où trouver du carburant près de chez soi, maintenant : les stations qui en ont, les 5 moins chères, la tension dans la zone, une carte et la liste complète, à partir des données officielles de l'État (France métropolitaine).
 
-L'application fonctionne déjà avec des modules provisoires : chacun remplace le sien, et l'app s'améliore au fur et à mesure.
+Projet de groupe du cours de Python (MBA IA, octobre 2026).
 
-## Contenu du dossier
+## L'équipe
 
-| Fichier | Rôle |
-| --- | --- |
-| CONTRAT.md | Le contrat commun : noms de fonctions, entrées, sorties. À lire en premier. |
-| app.py | L'interface Streamlit qui appelle tous les modules |
-| communes.py, stations.py, correspondance.py, tension.py | Les modules, en version provisoire. Chacun remplace le sien. |
-| verifier_contrat.py | Vérifie qu'un module respecte le contrat |
-| data/ | Données d'exemple figées (Bastia, 7 octobre 2026) |
-| pyproject.toml | Les bibliothèques du projet, pour uv |
+Le projet est découpé en modules, un par personne. Un contrat commun (`CONTRAT.md`) fixe ce que chaque module reçoit et renvoie : chacun peut travailler sur son module, seul et en même temps que les autres.
 
-## Qui fait quoi
+| Module | Rôle | Auteur |
+| --- | --- | --- |
+| `communes.py` | Recherche des communes (nom ou code postal) | Michel |
+| `stations.py` | Téléchargement des stations, des prix et des ruptures | Xavier |
+| `correspondance.py` | Stations qui ont le carburant, tri par prix, liens carte et itinéraire | Medhi |
+| `tension.py` | Tension sur un carburant : vert, jaune ou rouge | Medhi |
+| `voisines.py` | Communes voisines (rayon en km) | Medhi |
+| `app.py` | Interface de l'application (Streamlit) | Mathieu |
+| Orchestration | Contrat, vérificateur, tests d'assemblage, localisation, noms des stations, étude de la prévision | Quentin |
 
-| Module | Actions | Prompt | Volontaire | Choisi |
-| --- | --- | --- | --- | --- |
-| communes.py | 1, et 13 en phase 2 | prompts/01_communes.md |  |  |
-| stations.py | 3 et 4 | prompts/02_stations.md |  |  |
-| correspondance.py | 6 et 8G | prompts/03_correspondance.md |  |  |
-| tension.py | 7 | prompts/04_tension.md |  |  |
-| modele.py et entrainer_modele.py | 9 | retiré, voir l'étude (docs/Etude_prediction_penurie.pdf) | Quentin |  |
-| app.py | 2 et 8 | prompts/06_interface.md |  |  |
-| suivi_maj.py (optionnel) | 5 | prompts/07_suivi_maj.md |  |  |
-| Assemblage | 10 | ce fichier | Quentin |  |
+## Lancer l'application
 
-## Installation (une fois)
-
-Il faut uv (gestionnaire Python). Dans le dossier du projet :
+Il faut [uv](https://docs.astral.sh/uv/) (gestionnaire Python). Dans le dossier du projet :
 
 ```bash
 uv sync
-uv run python verifier_contrat.py
 uv run streamlit run app.py
 ```
 
-Au départ, le vérificateur affiche 6 erreurs : elles concernent correspondance.py et tension.py, encore provisoires. C'est normal.
+La première commande installe tout (une seule fois). La seconde ouvre l'application dans le navigateur.
 
-## Comment travailler sur son module
+## Contenu du dossier
 
-1. Copier tout le dossier sur son ordinateur.
-2. Ouvrir son IA (Claude, ChatGPT…) et lui donner : le prompt de son module, CONTRAT.md, son fichier provisoire et data/exemple_stations.csv.
-3. Lire et comprendre le code proposé : il faudra l'expliquer au professeur.
-4. Tester : `uv run python verifier_contrat.py <module>`, par exemple `uv run python verifier_contrat.py tension`. Il faut obtenir « Tout est conforme ».
-5. Tester aussi dans l'app : `uv run streamlit run app.py`.
-6. Envoyer son fichier .py à Quentin (Teams ou GitHub), avec deux lignes sur ses choix.
+| Fichier ou dossier | Rôle |
+| --- | --- |
+| `CONTRAT.md` | Le contrat commun entre les modules. À lire en premier. |
+| `app.py` | L'application, qui appelle les modules |
+| `communes.py`, `stations.py`, `correspondance.py`, `tension.py`, `voisines.py` | Les modules de l'équipe |
+| `verifier_contrat.py` | Vérifie qu'un module respecte le contrat |
+| `tests_assemblage/` | Les tests de l'assemblage (chaque module, puis l'application) |
+| `telecharger_noms_stations.py` | Met à jour le nom des stations (OpenStreetMap) |
+| `docs/` | La documentation : fonctionnement général, un guide par module, étude de la prévision |
+| `data/` | Données d'exemple (Bastia), noms des stations, liste des communes |
+| `.streamlit/config.toml`, `logo.svg`, `logo.png` | Couleurs, polices et logo de l'application |
+| `pyproject.toml`, `uv.lock` | Les bibliothèques et leurs versions |
 
-Règle d'or : on ne change jamais un nom de fonction, une colonne ou une clé du contrat sans en parler au groupe.
+## La documentation
 
-## Assemblage sur le poste de Quentin
+- `docs/Info_Carburant_fonctionnement.pdf` : le projet, l'équipe, l'orchestration, les technologies et le fonctionnement.
+- `docs/guides/` : un guide par module, avec des exemples et le code expliqué.
+- `docs/Etude_prediction_penurie.pdf` : l'étude de la prévision de pénurie à 48 h, retirée de l'application (trop d'alertes fausses).
 
-1. Remplacer chaque fichier provisoire par la version reçue.
-2. Lancer `uv run python verifier_contrat.py` : tout doit être conforme.
-3. Lancer `uv run streamlit run app.py` et tester Bastia, une grande ville, un code postal inconnu.
-4. En cas d'erreur, le vérificateur indique le module et la vérification en défaut : on la renvoie à la personne concernée.
+## Vérifier et tester
 
-## Données d'exemple
+```bash
+uv run python verifier_contrat.py                 # le contrat, tous les modules
+uv run python verifier_contrat.py tension         # un seul module
+uv run python tests_assemblage/lancer_tous.py     # tous les tests (il faut internet)
+```
 
-`data/exemple_stations.csv` est un extrait réel du flux officiel du 7 octobre 2026 à 10 h 10, pour Bastia (20200 et 20600). Il permet de coder sans dépendre des autres ni d'internet. Dans cet extrait : 15 stations sur 15 ont du gazole, 0 sur 2 a du SP98.
+Le vérificateur utilise les données d'exemple de Bastia (dossier `data`) : il marche sans internet et doit afficher « Tout est conforme ».
+
+## Modifier un module
+
+1. Lire `CONTRAT.md`.
+2. Modifier son module, puis le tester tout seul : `uv run python verifier_contrat.py <module>`.
+3. Tester dans l'application : `uv run streamlit run app.py`.
+4. Travailler sur une branche à son nom, puis proposer ses changements (pull request) : ils sont relus avant d'être ajoutés.
+
+Règle d'or : on ne change jamais un nom de fonction, une colonne ou une clé du contrat sans en parler d'abord au groupe, puis mettre `CONTRAT.md` à jour.
+
+## Les données
+
+- **Prix et ruptures** : API officielle des prix des carburants (data.economie.gouv.fr), téléchargés à la demande pour la zone cherchée, et gardés 10 minutes en mémoire.
+- **Communes** : API Découpage administratif (geo.api.gouv.fr), gardées dans `communes_france.json` et `data/communes_france.json`.
+- **Noms des stations** : OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), dans `data/noms_stations.json`.
+- **Données d'exemple** : `data/exemple_stations.csv`, extrait réel du flux officiel du 7 octobre 2026 à 10 h 10 pour Bastia (20200 et 20600).
