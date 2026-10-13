@@ -83,7 +83,9 @@ CSS = """
   --bleu: #2453D4; --bleu-pale: #E8EEFC; --vert: #1E9E5A; --vert-pale: #E4F5EC;
   --rouge: #D9483B; --rouge-pale: #FBE9E7; --ambre: #9A6A12; --ambre-pale: #FBF1DD;
 }
-.block-container { padding-top: 2.5rem; max-width: 1240px; }
+/* Marge du haut : la barre de Streamlit (Share, étoile, crayon en ligne)
+   recouvre le haut de la page ; le titre doit passer dessous. */
+.block-container { padding-top: 4rem; max-width: 1240px; }
 /* Boutons de carburant : à la ligne s'il manque de place (jamais coupés). */
 [data-testid="stButtonGroup"] > div:last-child { flex-wrap: wrap; row-gap: .4rem; }
 /* Tablette et petit écran : carte et liste l'une sous l'autre, en pleine
@@ -153,7 +155,7 @@ CSS = """
 /* Téléphone : titre plus petit, boutons de carburant sur plusieurs lignes,
    les 5 moins chères en cartes à faire glisser horizontalement. */
 @media (max-width: 640px) {
-  .block-container { padding-top: 1.5rem; }
+  .block-container { padding-top: 3.5rem; }
   h1 { font-size: 1.9rem !important; }
   .entete img { width: 2.3rem; height: 2.3rem; }
   /* Encart de tension : tout sur une ligne, en plus petit. */
