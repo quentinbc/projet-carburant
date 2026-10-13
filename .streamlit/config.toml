@@ -1,0 +1,19 @@
+# Thème de l'app (proposition de mise en page du 13/10/2026).
+# Dans le projet, ce fichier irait dans projet-carburant/.streamlit/config.toml.
+[theme]
+base = "light"                       # reste clair même si l'ordinateur est en mode sombre
+primaryColor = "#2453D4"             # bleu profond : actions, 5 moins chères
+backgroundColor = "#F4F6FA"          # fond gris-bleu très clair
+secondaryBackgroundColor = "#EAEFF6" # champs de saisie
+textColor = "#13203A"                # encre bleu nuit, plus douce que le noir
+linkColor = "#2453D4"
+borderColor = "#DDE3EC"
+baseRadius = "12px"
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"              # cache le bouton « Deploy » en haut à droite

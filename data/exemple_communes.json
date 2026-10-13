@@ -1,0 +1,13 @@
+[
+  {
+    "nom": "Bastia",
+    "code_insee": "2B033",
+    "codes_postaux": [
+      "20200",
+      "20600"
+    ],
+    "code_departement": "2B",
+    "lat": 42.6861,
+    "lon": 9.424
+  }
+]

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/suivi_maj.csv
+data/archives/
+_sauvegardes/
+# Consignes données à l'IA pour générer les modules : gardées hors du dépôt
+prompts/

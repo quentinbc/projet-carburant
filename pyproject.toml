@@ -1,0 +1,15 @@
+[project]
+name = "projet-carburant"
+version = "0.1.0"
+description = "Projet Python MBA IA : trouver du carburant disponible près de chez soi"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+    "requests>=2.32",
+    "streamlit>=1.65",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+]
+
+[tool.uv]
+package = false

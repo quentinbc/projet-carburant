@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Info Carburant">
+  <!-- Logo Info Carburant : une goutte de carburant en forme de repère de carte. -->
+  <rect width="64" height="64" rx="16" fill="#C0262D"/>
+  <path d="M32 11 C32 11 17 28 17 38 a15 15 0 0 0 30 0 C47 28 32 11 32 11 Z" fill="#FFFFFF"/>
+  <circle cx="32" cy="38" r="6" fill="#C0262D"/>
+</svg>
