@@ -48,7 +48,6 @@ La première commande installe tout (une seule fois). La seconde ouvre l'applica
 
 - `docs/Info_Carburant_fonctionnement.pdf` : le projet, l'équipe, l'orchestration, les technologies et le fonctionnement.
 - `docs/guides/` : un guide par module, avec des exemples et le code expliqué.
-- `docs/Modifications_app.pdf` : ce qui a changé dans `app.py` depuis la version de Mathieu du 11 octobre, et pourquoi.
 - `docs/Etude_prediction_penurie.pdf` : l'étude de la prévision de pénurie à 48 h, retirée de l'application (trop d'alertes fausses).
 
 ## Vérifier et tester
