@@ -12,9 +12,9 @@ Le projet est découpé en modules, un par personne. Un contrat commun (`CONTRAT
 | --- | --- | --- |
 | `communes.py` | Recherche des communes (nom ou code postal) | Michel |
 | `stations.py` | Téléchargement des stations, des prix et des ruptures | Xavier |
-| `correspondance.py` | Stations qui ont le carburant, tri par prix, liens carte et itinéraire | Medhi |
-| `tension.py` | Tension sur un carburant : vert, jaune ou rouge | Medhi |
-| `voisines.py` | Communes voisines (rayon en km) | Medhi |
+| `correspondance.py` | Stations qui ont le carburant, tri par prix, liens carte et itinéraire | Mehdi |
+| `tension.py` | Tension sur un carburant : vert, jaune ou rouge | Mehdi |
+| `voisines.py` | Communes voisines (rayon en km) | Mehdi |
 | `app.py` | Interface de l'application (Streamlit) | Mathieu |
 | Orchestration | Contrat, vérificateur, tests d'assemblage, localisation, noms des stations, étude de la prévision | Quentin |
 
