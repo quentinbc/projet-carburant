@@ -2,7 +2,9 @@
 
 Application web qui montre où trouver du carburant près de chez soi, maintenant : les stations qui en ont, les 5 moins chères, la tension dans la zone, une carte et la liste complète, à partir des données officielles de l'État (France métropolitaine).
 
-Projet de groupe du cours de Python (MBA IA, octobre 2026).
+**Essayer l'application : https://info-carburant.streamlit.app/** (sans compte, sur ordinateur ou téléphone).
+
+Projet de groupe de l'atelier « Réalisation d'un projet Python », MBA IA De Vinci Executive, 2026. Présentation le 16 décembre 2026.
 
 ## L'équipe
 
@@ -10,13 +12,13 @@ Le projet est découpé en modules, un par personne. Un contrat commun (`CONTRAT
 
 | Module | Rôle | Auteur |
 | --- | --- | --- |
-| `communes.py` | Recherche des communes (nom ou code postal) | Michel |
-| `stations.py` | Téléchargement des stations, des prix et des ruptures | Xavier |
-| `correspondance.py` | Stations qui ont le carburant, tri par prix, liens carte et itinéraire | Mehdi |
-| `tension.py` | Tension sur un carburant : vert, jaune ou rouge | Mehdi |
-| `voisines.py` | Communes voisines (rayon en km) | Mehdi |
-| `app.py` | Interface de l'application (Streamlit) | Mathieu |
-| Orchestration | Contrat, vérificateur, tests d'assemblage, localisation, noms des stations, étude de la prévision | Quentin |
+| `communes.py` | Recherche des communes (nom ou code postal) | Michel Blominao |
+| `stations.py` | Téléchargement des stations, des prix et des ruptures | Xavier Morel |
+| `correspondance.py` | Stations qui ont le carburant, tri par prix, liens carte et itinéraire | Mohamed Mehdi Atallah |
+| `tension.py` | Tension sur un carburant : vert, jaune ou rouge | Mohamed Mehdi Atallah |
+| `voisines.py` | Communes voisines (rayon en km) | Mohamed Mehdi Atallah |
+| `app.py` | Interface de l'application (Streamlit) | Mathieu Léo |
+| Orchestration | Contrat, vérificateur, tests d'assemblage, localisation, noms des stations, étude de la prévision | Quentin Blondel-Chapron |
 
 ## Lancer l'application
 
