@@ -7,8 +7,6 @@ dependencies = [
     "pandas>=2.2",
     "requests>=2.32",
     "streamlit>=1.65",
-    "scikit-learn>=1.5",
-    "joblib>=1.4",
 ]
 
 [tool.uv]

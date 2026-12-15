@@ -42,6 +42,7 @@ La première commande installe tout (une seule fois). La seconde ouvre l'applica
 | `tests_assemblage/` | Les tests de l'assemblage (chaque module, puis l'application) |
 | `telecharger_noms_stations.py` | Met à jour le nom des stations (OpenStreetMap) |
 | `docs/` | La documentation : fonctionnement général, un guide par module, étude de la prévision |
+| `etude_prediction/` | Le code et le modèle de l'étude de la prévision, retirée de l'application |
 | `data/` | Données d'exemple (Bastia), noms des stations, liste des communes |
 | `.streamlit/config.toml`, `logo.svg`, `logo.png` | Couleurs, polices et logo de l'application |
 | `pyproject.toml`, `uv.lock` | Les bibliothèques et leurs versions |
@@ -50,7 +51,7 @@ La première commande installe tout (une seule fois). La seconde ouvre l'applica
 
 - `docs/Info_Carburant_fonctionnement.pdf` : le projet, l'équipe, l'orchestration, les technologies et le fonctionnement.
 - `docs/guides/` : un guide par module, avec des exemples et le code expliqué.
-- `docs/Etude_prediction_penurie.pdf` : l'étude de la prévision de pénurie à 48 h, retirée de l'application (trop d'alertes fausses).
+- `docs/Etude_prediction_penurie.pdf` : l'étude de la prévision de pénurie à 48 h, retirée de l'application (trop d'alertes fausses). Son code est dans `etude_prediction/` (voir `etude_prediction/LISEZMOI.md`).
 
 ## Vérifier et tester
 

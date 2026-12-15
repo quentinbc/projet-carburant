@@ -7,3 +7,5 @@ data/archives/
 _sauvegardes/
 # Consignes données à l'IA pour générer les modules : gardées hors du dépôt
 prompts/
+# Archives de l'étude de la prévision (environ 350 Mo)
+etude_prediction/data/
